@@ -1,0 +1,6 @@
+Channel.json
+xmltv.xml
+public/
+*.log
+.venv/
+__pycache__/

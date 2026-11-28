@@ -1,0 +1,77 @@
+{
+  "GLOBAL": {
+    "ENABLED": true,
+    "FETCH_LIMIT": 2,
+    "ID_FORMAT": "{ServiceId}.{Source.lower()}",
+    "ADD_REBROADCAST_TO_TITLE": false,
+    "ADD_EPNUM_TO_TITLE": true,
+    "ADD_DESCRIPTION": true,
+    "ADD_XMLTV_NS": false,
+    "ADD_CHANNEL_ICON": true,
+    "HTTP_PROXY": null
+  },
+  "KT": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "LG": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "SK": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "DAUM": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "NAVER": {
+    "ENABLED": true,
+    "MY_CHANNELS": [
+      {"ServiceId": "814574"},
+      {"ServiceId": "814582"},
+      {"ServiceId": "814588"},
+      {"ServiceId": "814592"},
+      {"ServiceId": "814595"},
+      {"ServiceId": "2438226"},
+      {"ServiceId": "815576"},
+      {"ServiceId": "815574"},
+      {"ServiceId": "815571"},
+      {"ServiceId": "815572"},
+      {"ServiceId": "814825"},
+      {"ServiceId": "814715"},
+      {"ServiceId": "814819"},
+      {"ServiceId": "814807"},
+      {"ServiceId": "814817"},
+      {"ServiceId": "814774"},
+      {"ServiceId": "814763"},
+      {"ServiceId": "814912"},
+      {"ServiceId": "815508"}
+    ]
+  },
+  "TVING": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "WAVVE": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "SPOTV": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "KBS": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "MBC": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  },
+  "SBS": {
+    "ENABLED": false,
+    "MY_CHANNELS": []
+  }
+}

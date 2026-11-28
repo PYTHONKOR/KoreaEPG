@@ -1,0 +1,61 @@
+name: Build EPG
+
+on:
+  schedule:
+    - cron: "0 18 * * *"   # UTC 18:00 = 한국시간 03:00
+    - cron: "0 6 * * *"    # UTC 06:00 = 한국시간 15:00
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: epg
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HTTP_PROXY: ${{ secrets.KR_PROXY }}
+      HTTPS_PROXY: ${{ secrets.KR_PROXY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install epg2xml
+        run: pip install "epg2xml[all] @ git+https://github.com/epg2xml/epg2xml.git"
+      - uses: actions/cache@v4
+        with:
+          path: Channel.json
+          key: channel-${{ github.run_id }}
+          restore-keys: channel-
+      - name: Run epg2xml
+        run: |
+          mkdir -p public
+          epg2xml run --config epg2xml.json --channelfile Channel.json \
+            --xmlfile public/xmltv.xml --parallel
+      - name: Check output
+        run: |
+          COUNT=$(grep -c "<programme" public/xmltv.xml || true)
+          echo "programme 개수: $COUNT"
+          if [ "$COUNT" -eq 0 ]; then
+            echo "편성 데이터가 비어 있음 - 배포 중단"; exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
