@@ -14,9 +14,12 @@ https://pythonkor.github.io/KoreaEPG/xmltv.xml
 
 ## 수록 채널
 
-전부 NAVER 소스입니다.
+NAVER에서 제공하는 TV 채널 전부(310개)를 수집합니다.
 
-KBS1, KBS2, MBC, SBS, EBS1, EBS2, JTBC, MBN, 채널A, TV조선, tvN, OCN, Mnet, ENA, MBC every1, SBS Plus, KBS Drama, YTN, 연합뉴스TV
+- 지상파 45개(지역 KBS·MBC·민방 포함), 종합편성 4개, 케이블 249개, 해외위성 4개, 스카이라이프 전용 8개
+- 스카이라이프 카테고리에 같은 채널이 다른 ID로 중복된 경우와 라디오는 제외했습니다.
+- NAVER에 편성 정보가 없는 채널(예: 디즈니채널)은 실행 시 자동으로 건너뜁니다.
+- 전체 수집에 약 10분이 걸리고, XML 크기는 6~7MB입니다.
 
 ## 채널 추가·변경
 
